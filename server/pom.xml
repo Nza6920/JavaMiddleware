@@ -13,9 +13,7 @@
 
     <properties>
         <start-class>com.niu.middleware.fight.one.server.MainApplication</start-class>
-        <spring-boot.version>2.3.1.RELEASE</spring-boot.version>
-        <slf4j.version>1.7.13</slf4j.version>
-        <log4j.version>1.2.17</log4j.version>
+        <spring-boot.version>2.7.18</spring-boot.version>
         <mysql.version>8.0.11</mysql.version>
         <druid.version>1.1.10</druid.version>
         <guava.version>19.0</guava.version>
@@ -24,7 +22,7 @@
         <retrofit.version>2.3.0</retrofit.version>
         <cglib.version>3.1</cglib.version>
         <resteasy.version>3.0.14.Final</resteasy.version>
-        <redisson.version>3.8.2</redisson.version>
+        <redisson.version>3.22.0</redisson.version>
         <javamail.version>1.4.7</javamail.version>
         <httpasyncclient.version>4.1.2</httpasyncclient.version>
     </properties>
@@ -47,25 +45,6 @@
             <groupId>com.niu.middleware.fight.one</groupId>
             <artifactId>model</artifactId>
             <version>${project.parent.version}</version>
-        </dependency>
-
-        <!--log-->
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>${slf4j.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-log4j12</artifactId>
-            <version>${slf4j.version}</version>
-        </dependency>
-
-        <dependency>
-            <groupId>log4j</groupId>
-            <artifactId>log4j</artifactId>
-            <version>${log4j.version}</version>
         </dependency>
 
         <!--http client-->
@@ -123,15 +102,6 @@
             <version>${spring-boot.version}</version>
             <exclusions>
                 <exclusion>
-                    <groupId>ch.qos.logback</groupId>
-                    <artifactId>logback-classic</artifactId>
-                </exclusion>
-                <exclusion>
-                    <groupId>org.slf4j</groupId>
-                    <artifactId>log4j-over-slf4j</artifactId>
-                </exclusion>
-
-                <exclusion>
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-starter-tomcat</artifactId>
                 </exclusion>
@@ -176,14 +146,18 @@
         <!-- redis -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-redis</artifactId>
-            <version>1.4.7.RELEASE</version>
+            <artifactId>spring-boot-starter-data-redis</artifactId>
             <exclusions>
                 <exclusion>
                     <groupId>io.lettuce</groupId>
                     <artifactId>lettuce-core</artifactId>
                 </exclusion>
             </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>redis.clients</groupId>
+            <artifactId>jedis</artifactId>
         </dependency>
 
         <!--redisson-->
@@ -196,15 +170,14 @@
         <!--开发工具集-->
         <dependency>
             <groupId>cn.hutool</groupId>
-            <artifactId>hutool-all</artifactId>
-            <version>4.6.10</version>
+            <artifactId>hutool-core</artifactId>
+            <version>5.8.40</version>
         </dependency>
 
         <!--email-->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-mail</artifactId>
-            <version>1.5.7.RELEASE</version>
         </dependency>
 
         <!--Java单元测试-->
