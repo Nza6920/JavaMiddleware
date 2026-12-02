@@ -3,6 +3,7 @@ package com.niu.middleware.fight.one.server.config;
 import org.apache.commons.lang3.StringUtils;
 import org.redisson.Redisson;
 import org.redisson.api.RedissonClient;
+import org.redisson.codec.JsonJacksonCodec;
 import org.redisson.config.Config;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
@@ -25,6 +26,7 @@ public class RedissonConfig {
     @Bean
     public RedissonClient client() {
         Config config = new Config();
+        config.setCodec(new JsonJacksonCodec());
 
         config.useSingleServer().setAddress(env.getProperty("redisson.url.single"));
 

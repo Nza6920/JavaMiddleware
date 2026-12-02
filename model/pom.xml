@@ -12,9 +12,9 @@
     <artifactId>model</artifactId>
 
     <properties>
-        <mybatis-spring-boot.version>1.1.1</mybatis-spring-boot.version>
+        <mybatis-spring-boot.version>2.3.2</mybatis-spring-boot.version>
         <mybatis-pagehelper.version>4.1.2</mybatis-pagehelper.version>
-        <jackson-json.version>2.9.0</jackson-json.version>
+        <jackson-json.version>2.13.5</jackson-json.version>
     </properties>
 
     <dependencies>
